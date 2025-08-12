@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="https://kie.org/dmn/_3F1BB993-9616-4C3D-86F6-A4973417AFF5" id="_BDF21EDA-7884-4D49-9FFF-ECA87BFE6C77" name="creditCheck" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0">
+  <itemDefinition id="_1E35F91F-0FCA-4B37-AAC2-47DAA96F1A87" name="tApplicant" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+    <itemComponent id="_9DD6D8AE-AE93-493B-91FB-1240755BC6D5" name="Experia Score" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_3B16474A-86CB-4391-8461-45E90CDDE954" name="Equifax Score" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <decision name="validCredit" id="_3C46F0B5-8E48-4E61-8F10-F9520032287C">
+    <variable name="validCredit" id="_7D1EF770-5403-4E29-9884-955EE1141103" typeRef="boolean" />
+    <informationRequirement id="_0EEA27B9-D476-4000-B75A-520AFE2F9722">
+      <requiredInput href="#_8A8AAFB1-1044-4BA7-ADF5-E5911B903464" />
+    </informationRequirement>
+    <decisionTable id="_3D401579-9491-46EF-AED0-735040D9BD7F" typeRef="boolean" hitPolicy="UNIQUE" label="validCredit">
+      <input id="_E6264266-E516-4E12-AFC5-25CE9835DB34">
+        <inputExpression id="_2779ADDC-7AA7-453C-B33A-0D46FE2F1B13" typeRef="number">
+          <text>Applicant.Experia Score</text>
+        </inputExpression>
+      </input>
+      <input id="_F2A2FAD6-D671-42AB-8328-A5DB985FBB8F">
+        <inputExpression id="_8D521F1A-B347-4B08-BBA7-6252557B7DE3" typeRef="number">
+          <text>Applicant.Equifax Score</text>
+        </inputExpression>
+      </input>
+      <output id="_C7FD8C63-8EDA-4EB2-B20B-33C9D4DA1C44" />
+      <annotation name="Annotations" />
+      <rule id="_13E50F00-9E01-4C8E-961F-538C88289765">
+        <inputEntry id="_29D0FE49-874B-4B1E-8DE9-EC4DC3EBFC6E">
+          <text>[0..600)</text>
+        </inputEntry>
+        <inputEntry id="_E49143C1-5BFA-4A6C-8A59-C0FA00A8A565">
+          <text>[0..600)</text>
+        </inputEntry>
+        <outputEntry id="_F6060182-5480-40A5-84BC-DDC9ADFF1A2F">
+          <text>false</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>// Your annotations here</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_9487EAB1-CCF7-4662-A835-1DABFCC759D4">
+        <inputEntry id="_0EC79DDC-9AF4-47B9-BFE7-0CAA81ECFEA4">
+          <text>[600..850]</text>
+        </inputEntry>
+        <inputEntry id="_9E5FA242-521D-4803-B64B-035BC023F031">
+          <text>[600..850]</text>
+        </inputEntry>
+        <outputEntry id="_7F4F2C52-F3FB-4B3C-9FAA-EDD7505C2B4F">
+          <text>true</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData name="Applicant" id="_8A8AAFB1-1044-4BA7-ADF5-E5911B903464">
+    <variable name="Applicant" id="_2CC1E701-70D1-4FCC-AE04-E65A7F3585F6" typeRef="tApplicant" />
+  </inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_211254A8-DF7B-4370-8300-A1708E2CB296" name="Default DRD" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_3D401579-9491-46EF-AED0-735040D9BD7F">
+            <kie:width>60</kie:width>
+            <kie:width>174</kie:width>
+            <kie:width>174</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="_2A389CCE-6802-421F-A45A-3D28BB2C2E97" dmnElementRef="_8A8AAFB1-1044-4BA7-ADF5-E5911B903464" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="140" y="80" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_7D266F48-2DFE-4D08-A52F-5ECCDDCCE974" dmnElementRef="_3C46F0B5-8E48-4E61-8F10-F9520032287C" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="420" y="80" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_A53A3439-800C-431D-8855-C3D3A0BD37EB" dmnElementRef="_0EEA27B9-D476-4000-B75A-520AFE2F9722" sourceElement="_2A389CCE-6802-421F-A45A-3D28BB2C2E97" targetElement="_7D266F48-2DFE-4D08-A52F-5ECCDDCCE974">
+        <di:waypoint x="220" y="120" />
+        <di:waypoint x="420" y="120" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
