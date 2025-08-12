@@ -1,0 +1,11 @@
+services:
+
+services:
+
+  loan-api:
+    container_name: loan-api
+    image: dev.local/bamoe-apps/loan-api:1.0.0-SNAPSHOT
+    ports:
+      - "8080:8080"
+    extra_hosts:
+      - "127.0.0.1:host-gateway"
